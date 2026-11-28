@@ -1,0 +1,6 @@
+@id = REPLACE_WITH_ID
+
+PUT http://localhost:3003/todos/{{id}}
+Content-Type: application/json
+
+{}

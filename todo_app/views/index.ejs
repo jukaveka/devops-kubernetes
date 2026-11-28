@@ -44,12 +44,48 @@
 
       <div style="margin: auto; width: 50%;">
         <ul style="display: flex; flex-flow: row wrap; justify-content: center; list-style-type: none;">
+
           <% todos.map((todo) => { %>
-            <li style="display: flex; align-items: center; background-color: #e6efef; width: 75%; margin: 10px; padding: 20px; font-size: 15px; font-weight: lighter;">
-              <%= todo.content %>
-            </li>
+            <% if (!todo.done) { %>
+
+              <li style="display: flex; background-color: #e6efef; justify-content: space-between; align-items: center; width: 75%; margin: 10px; padding: 20px; font-size: 15px; font-weight: lighter;">
+
+                <div style="padding: 0.5em; ">
+                  <%= todo.content %>
+                </div>
+
+                <div style="padding: 0.5em; ">
+                  <button
+                    style="width: 8em; background-color: #395C6B; color: white; padding: 0.5em; font-size: medium; font-weight: bolder; font-family: Arial, Helvetica, sans-serif; border-radius: 10%;"
+                    onclick=markTodoDone(<%= todo.id %>)
+                  >
+                    MARK DONE
+                  </button>
+                </div>
+
+              </li>
+
+            <% } else { %>
+
+              <li style="display: flex; background-color: #e6efef; justify-content: space-between; align-items: center; width: 75%; margin: 10px; padding: 20px; font-size: 15px; font-weight: lighter;">
+
+                <div style="padding: 0.5em;">
+                  <s><%= todo.content %> </s></span>
+                </div>
+
+                <div style="padding: 0.5em; ">
+                  <span style="width: 8em; color: #395C6B; padding: 0.5em; font-size: large; font-weight: bold; font-family:Arial, Helvetica, sans-serif;">
+                    DONE
+                  </span>
+                </div>
+
+              </li>
+
+              <% } %>
           <% }); %>
+
         </ul>
+
       </div>
 
       <div style="margin: auto; width: 50%; display: flex; justify-content: center;">
@@ -85,6 +121,23 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({ "todo": todo })
+        })
+
+        if (response.ok) {
+          window.location.reload()
+        }
+      } catch (error) {
+        console.log(error)
+      }
+    }
+
+    const markTodoDone = async (id) => {
+      try {
+        const response = await fetch(`${backend_url}/todos/${id}`, {
+          method: "put",
+          headers: {
+            "Content-Type": "application/json"
+          }
         })
 
         if (response.ok) {

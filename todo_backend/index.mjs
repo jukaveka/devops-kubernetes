@@ -17,7 +17,7 @@ if (process.env.NODE_ENV === "development") {
 app.use(logger())
 
 app.get("/todos", async (req, res) => {
-  const todos = await Todo.findAll({})
+  const todos = await Todo.findAll({ order: [["id", "ASC"]] })
   return res.json(todos)
 })
 
@@ -39,6 +39,15 @@ app.post("/todos", async (req, res) => {
   const newTodo = await Todo.create({ content })
   return res.status(200).send(newTodo)
 })
+
+app.put("/todos/:id", async (req, res) => {
+  const todo = await Todo.findByPk(req.params.id)
+  todo.done = true
+  await todo.save()
+
+  return res.status(200).send(todo)
+})
+
 
 app.get("/healthz", async (req, res) => {
   const result = await testDatabaseConnection()
