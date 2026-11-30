@@ -4,11 +4,13 @@ const app = express();
 import bodyParser from "body-parser";
 import cors from "cors";
 import logger from "pino-http";
+import { connect } from "@nats-io/transport-node";
 
 import { connectToDatabase, testDatabaseConnection } from "./db.mjs";
 import { Todo } from "./models.mjs";
 
 await connectToDatabase()
+const nc = await connect()
 
 app.use(bodyParser.json())
 if (process.env.NODE_ENV === "development") {
@@ -37,6 +39,7 @@ app.post("/todos", async (req, res) => {
   }
 
   const newTodo = await Todo.create({ content })
+  await nc.publish("new-todo", JSON.stringify(newTodo))
   return res.status(200).send(newTodo)
 })
 

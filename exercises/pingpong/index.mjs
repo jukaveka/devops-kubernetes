@@ -13,8 +13,6 @@ app.get("/pingpong", async (req, res) => {
   )
   let count;
 
-  console.log(pings)
-
   if (!pings) {
     await Ping.create({ counter: 1 })
     count = 0

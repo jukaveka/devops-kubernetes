@@ -1,0 +1,22 @@
+{
+  "name": "todo_broadcaster",
+  "version": "1.0.0",
+  "description": "",
+  "license": "MIT",
+  "author": "Juho Kavekari",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.mjs",
+    "dev": "npx nodemon --env-file=.env index.mjs"
+  },
+  "dependencies": {
+    "@nats-io/transport-node": "^3.5.0",
+    "axios": "^1.21.1",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
