@@ -9,15 +9,16 @@ await connectToDatabase()
 
 app.get("/pingpong", async (req, res) => {
   const pings = await Ping.findOne({
-    attributes: ["id", "counter"],
-    where: { id: 1 } }
+    attributes: ["id", "counter"]}
   )
   let count;
+
+  console.log(pings)
 
   if (!pings) {
     await Ping.create({ counter: 1 })
     count = 0
-  } else {
+  } else {  
     count = pings.counter
     pings.counter = pings.counter + 1
     await pings.save()
