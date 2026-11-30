@@ -47,6 +47,7 @@ app.put("/todos/:id", async (req, res) => {
   const todo = await Todo.findByPk(req.params.id)
   todo.done = true
   await todo.save()
+  await nc.publish("done-todo", JSON.stringify(todo))
 
   return res.status(200).send(todo)
 })
