@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: todo-broadcaster-dep
 spec:
+  replicas: 6
   selector:
     matchLabels:
       app: todo-broadcaster-dep
@@ -13,7 +14,7 @@ spec:
     spec:
       containers:
       - name: todo-broadcaster-container
-        image: jukaveyo/todo-broadcaster:4.6.1
+        image: jukaveyo/todo-broadcaster:4.6.2
 
         env:
           - name: PORT

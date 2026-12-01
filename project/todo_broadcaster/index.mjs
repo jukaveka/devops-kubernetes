@@ -6,8 +6,8 @@ const app = express();
 
 const startServer = async () => {
   const nc = await connect({ servers: process.env.NATS_URL });
-  const newTodos = nc.subscribe("new-todo");
-  const doneTodos = nc.subscribe("done-todo");
+  const newTodos = nc.subscribe("new-todo", { queue: "todo-broadcasters"} );
+  const doneTodos = nc.subscribe("done-todo", { queue: "todo-broadcasters"});
 
   (async () => {
     for await (const todo of newTodos) {
