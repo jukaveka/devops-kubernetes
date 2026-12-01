@@ -6,7 +6,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: todo-app
+    app: todo-app-dep
   ports:
   - port: 1004
     protocol: TCP

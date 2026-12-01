@@ -6,7 +6,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: todo-backend
+    app: todo-backend-dep
   ports:
   - port: 1003
     protocol: TCP

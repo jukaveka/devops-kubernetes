@@ -10,7 +10,7 @@ import { connectToDatabase, testDatabaseConnection } from "./db.mjs";
 import { Todo } from "./models.mjs";
 
 await connectToDatabase()
-const nc = await connect()
+const nc = await connect({ servers: process.env.NATS_URL })
 
 app.use(bodyParser.json())
 if (process.env.NODE_ENV === "development") {

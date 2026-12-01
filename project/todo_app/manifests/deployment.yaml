@@ -2,22 +2,22 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   namespace: project
-  name: todo-app
+  name: todo-app-dep
 spec:
   selector:
     matchLabels:
-      app: todo-app
+      app: todo-app-dep
   template:
     metadata:
       labels:
-        app: todo-app
+        app: todo-app-dep
     spec:
       volumes:
         - name: todo-app-public-files
           persistentVolumeClaim:
             claimName: todo-app-claim
       containers:
-      - name: todo-app
+      - name: todo-app-container
         image: jukaveyo/todo-app:4.5.1
         env:
           - name: PORT

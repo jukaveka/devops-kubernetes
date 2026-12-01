@@ -2,19 +2,19 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   namespace: project
-  name: todo-backend
+  name: todo-backend-dep
 spec:
   selector:
     matchLabels:
-      app: todo-backend
+      app: todo-backend-dep
   template:
     metadata:
       labels:
-        app: todo-backend
+        app: todo-backend-dep
     spec:
       containers:
-      - name: todo-backend
-        image: jukaveyo/todo-backend:4.5.1
+      - name: todo-backend-container
+        image: jukaveyo/todo-backend:4.6.0
         env:
           - name: PORT
             valueFrom:
@@ -26,6 +26,11 @@ spec:
               secretKeyRef:
                 key: postgres_url
                 name: todo-backend-secrets
+          - name: NATS_URL
+            valueFrom:
+              configMapKeyRef:
+                key: nats_url
+                name: todo-backend-config
 
         readinessProbe:
           httpGet:

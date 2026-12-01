@@ -4,3 +4,4 @@ metadata:
   name: todo-backend-config
 data:
   port: "3003"
+  nats_url: nats://my-nats.nats.svc.cluster.local:4222

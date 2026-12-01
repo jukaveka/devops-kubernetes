@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-broadcaster-dep
+spec:
+  selector:
+    matchLabels:
+      app: todo-broadcaster-dep
+  template:
+    metadata:
+      labels:
+        app: todo-broadcaster-dep
+    spec:
+      containers:
+      - name: todo-broadcaster-container
+        image: jukaveyo/todo-broadcaster:4.6.1
+
+        env:
+          - name: PORT
+            valueFrom:
+              configMapKeyRef:
+                key: port
+                name: todo-broadcaster-config
+          - name: NATS_URL
+            valueFrom:
+              configMapKeyRef:
+                key: nats_url
+                name: todo-broadcaster-config
+          - name: DISCORD_URL
+            valueFrom:
+              secretKeyRef:
+                key: discord_url
+                name: todo-broadcaster-secrets
+
+
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "64Mi"
+          limits:
+            cpu: "250m"
+            memory: "128Mi"
