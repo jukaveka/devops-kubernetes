@@ -19,7 +19,7 @@ if (process.env.NODE_ENV === "development") {
 app.use(logger())
 
 app.get("/todos", async (req, res) => {
-  const todos = await Todo.findAll({ order: [["id", "ASC"]] })
+  const todos = await Todo.findAll({ order: [["done", "ASC"], ["id", "ASC"]] })
   return res.json(todos)
 })
 

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: todo-backend-container
-        image: jukaveyo/todo-backend:4.6.0
+        image: jukaveyo/todo-backend:4.6.1
         env:
           - name: PORT
             valueFrom:
