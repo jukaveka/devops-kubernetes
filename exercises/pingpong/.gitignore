@@ -1,5 +1,7 @@
-node_modules
-files
+node_modules/
+files/
+
 .env
 manifests/secrets.yaml
+gke-manifests/secrets.yaml
 key.txt

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: exercises
+  name: ping-pong-gke-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-pong-gke-dep
+  template:
+    metadata:
+      labels:
+        app: ping-pong-gke-dep
+    spec:
+      containers:
+      - name: ping-pong-gke-container
+        image: jukaveyo/ping-pong:4.1.2
+
+        env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                name: ping-pong-secrets
+                key: postgres_url
+
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "64Mi"
+          limits:
+            cpu: "250m"
+            memory: "128Mi"
