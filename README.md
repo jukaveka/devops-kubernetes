@@ -37,7 +37,7 @@ kubectl apply -f volumes
 
 ### Chapter 4
 
-Coming soon (GKE mayhem)
+- [3.1](https://github.com/jukaveka/devops-kubernetes/tree/3.1/exercises/pingpong)
 
 ### Chapter 5
 
