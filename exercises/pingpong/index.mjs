@@ -6,6 +6,9 @@ import { Ping } from "./models.mjs";
 
 await connectToDatabase()
 
+app.get("/", (req, res) => {
+  return res.status(200).send("All gucci")
+})
 
 app.get("/pingpong", async (req, res) => {
   const pings = await Ping.findOne({
