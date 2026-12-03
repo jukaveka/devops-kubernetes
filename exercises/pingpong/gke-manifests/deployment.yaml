@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: ping-pong-gke-container
-        image: jukaveyo/ping-pong:4.1.2
+        image: jukaveyo/ping-pong:3.1.0
 
         env:
           - name: DATABASE_URL

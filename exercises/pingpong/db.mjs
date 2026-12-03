@@ -12,6 +12,7 @@ export const connectToDatabase = async () => {
     console.log("Database tables and models synced successfully.")
   } catch (error) {
     console.log("There was an issue with creating connection to database:", error)
+    throw new Error("Error with forming database connection:", error)
   }
 }
 
