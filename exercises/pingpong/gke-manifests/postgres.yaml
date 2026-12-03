@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: ping-pong-gke-db
+  name: ping-pong-db
   namespace: exercises
 spec:
   selector:
     matchLabels:
-      app: ping-pong-gke-db
+      app: ping-pong-db
   serviceName: postgres
   replicas: 1
   template:
     metadata:
       labels:
-        app: ping-pong-gke-db
+        app: ping-pong-db
     spec:
       containers:
-      - name: ping-pong-gke-db
+      - name: ping-pong-db
         image: postgres:14-alpine3.24
  
         env:
@@ -30,13 +30,13 @@ spec:
             containerPort: 5432
  
         volumeMounts:
-        - name: postgres-gke-data
+        - name: postgres-data
           mountPath: /var/lib/postgresql/data
           subPath: postgres
 
   volumeClaimTemplates:
   - metadata:
-      name: postgres-gke-data
+      name: postgres-data
     spec:
       accessModes: [ "ReadWriteOnce" ]
       resources:
@@ -50,10 +50,10 @@ metadata:
   name: postgres
   namespace: exercises
   labels:
-    app: ping-pong-gke-db
+    app: ping-pong-db
 spec:
   selector:
-    app: ping-pong-gke-db
+    app: ping-pong-db
   ports:
   - port: 5432
     name: db
