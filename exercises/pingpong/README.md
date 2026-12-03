@@ -1,9 +1,24 @@
 # Deployment
 
+
+### Decrypt secrets
+```
+export SOPS_AGE_KEY_FILE=$(pwd)/key.txt
+sops --decrypt manifests/secrets.enc.yaml > manifests/secrets.yaml
+```
+
+### Create namespace
+
 ```
 kubectl create namespace exercises
+```
+
+### Deploy manifests
+
+```
 kubectl apply -f manifests/
 ```
+
 
 ## GKE deployment
 
@@ -16,7 +31,21 @@ You need to have
 - [gcloud client](https://docs.cloud.google.com/sdk/docs/install-sdk) with [kubectl and gke-gcloud-auth-plugin components](https://docs.cloud.google.com/sdk/docs/components)
 - [kubectl configured and connected to gcloud project](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl)
 
+### Decrypt secrets
+
+```
+export SOPS_AGE_KEY_FILE=$(pwd)/key.txt
+sops --decrypt gke-manifests/secrets.enc.yaml > gke-manifests/secrets.yaml
+```
+
+### Create namespace
+
 ```
 kubectl create namespace exercises
+```
+
+### Deploy manifests
+
+```
 kubectl apply -f gke-manifests/
 ```
