@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - gke-manifests/configmap.yaml
+  - gke-manifests/pvc.yaml
+  - gke-manifests/deployment.yaml
+  - gke-manifests/service.yaml
+  - gke-manifests/routes.yaml

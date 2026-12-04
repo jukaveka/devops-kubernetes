@@ -1,4 +1,5 @@
 manifests/
+gke-manifests/
 node_modules/
 requests/
 
