@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - gke-manifests/postgres.yaml
+  - gke-manifests/configmap.yaml
+  - gke-manifests/secrets.yaml
+  - gke-manifests/service.yaml
+  - gke-manifests/routes.yaml
+  - gke-manifests/health.yaml
+  - gke-manifests/deployment.yaml

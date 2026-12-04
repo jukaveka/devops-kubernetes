@@ -5,6 +5,7 @@
 node_modules/
 requests/
 manifests/
+gke-manifests/
 
 Dockerfile
 newTodo.Dockerfile
