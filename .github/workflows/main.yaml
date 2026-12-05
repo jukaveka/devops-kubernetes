@@ -65,8 +65,8 @@ jobs:
 
       - name: Publish images
         run: |
-          docker push $TODO_BACKEND_IMAGE
-          docker push $TODO_APP_IMAGE
+          docker push $BACKEND_IMAGE_TAG
+          docker push $APP_IMAGE_TAG
 
       - name: Set up Kustomize
         uses: imranismail/setup-kustomize@v3
