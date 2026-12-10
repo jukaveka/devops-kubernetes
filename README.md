@@ -42,6 +42,7 @@ kubectl apply -f volumes
 - [3.3.](https://github.com/jukaveka/devops-kubernetes/tree/3.3/exercises)
 - [3.4.](https://github.com/jukaveka/devops-kubernetes/tree/3.4/exercises/pingpong)
 - [3.5.](https://github.com/jukaveka/devops-kubernetes/tree/3.5/project)
+- [3.6.](https://github.com/jukaveka/devops-kubernetes/blob/3.6/.github/workflows/main.yaml)
 
 ### Chapter 5
 
