@@ -17,12 +17,11 @@ env:
   REGISTRY: europe-north1-docker.pkg.dev
   REPOSITORY: dwk-project-repository
   APP_IMAGE: dwk-todo-app
-  APP_SERVICE: dwk-todo-app
+  APP_SERVICE: todo-app-dep
   BACKEND_IMAGE: dwk-todo-backend
-  BACKEND_SERVICE: dwk-todo-backend
+  BACKEND_SERVICE: todo-backend-dep
   BRANCH: ${{ github.ref_name }}
 
-# ...
 jobs:
   build-publish-deploy:
     name: Build, Publish and Deploy
