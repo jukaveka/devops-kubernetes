@@ -82,7 +82,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate secrets.yaml
-        run: sops --decrypt --age ${{ secrets.AGE_SECRET_KEY }} project/todo_backend/gke-manifests/secrets.enc.yaml > project/todo_backend/gke-manifests/secrets.yaml
+        env:
+          - SOPS_AGE_KEY: {{ secrets.AGE_SECRET_KEY }}
+        run: sops --decrypt project/todo_backend/gke-manifests/secrets.enc.yaml > project/todo_backend/gke-manifests/secrets.yaml
 
       - name: Deploy backend
         run: |-
