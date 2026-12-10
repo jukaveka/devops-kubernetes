@@ -83,7 +83,7 @@ jobs:
 
       - name: Generate secrets.yaml
         env:
-          - SOPS_AGE_KEY: {{ secrets.AGE_SECRET_KEY }}
+          SOPS_AGE_KEY: {{ secrets.AGE_SECRET_KEY }}
         run: sops --decrypt project/todo_backend/gke-manifests/secrets.enc.yaml > project/todo_backend/gke-manifests/secrets.yaml
 
       - name: Deploy backend
