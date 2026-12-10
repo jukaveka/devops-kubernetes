@@ -90,7 +90,7 @@ jobs:
           cd ./project/todo_backend
           kustomize edit set image PROJECT/IMAGE=$BACKEND_IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl rollout status deployment $BACKEND_SERVICE
+          kubectl -n project rollout status deployment $BACKEND_SERVICE
           kubectl get services -o wide
 
       - name: Deploy app
@@ -98,5 +98,5 @@ jobs:
           cd ./project/todo_app
           kustomize edit set image PROJECT/IMAGE=$APP_IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl rollout status deployment $APP_SERVICE
+          kubectl -n project rollout status deployment $APP_SERVICE
           kubectl get services -o wide
