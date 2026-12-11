@@ -10,8 +10,8 @@ resources:
   - gke-manifests/health.yaml
 replacements:
   - source:
-      kind: HTTPRoute
-      name: todo-backend-routes
+      kind: ConfigMap
+      name: todo-backend-config
       fieldPath: metadata.namespace
     targets:
     - select:
