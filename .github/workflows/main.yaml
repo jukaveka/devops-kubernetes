@@ -91,13 +91,20 @@ jobs:
           SOPS_AGE_KEY: ${{ secrets.AGE_SECRET_KEY }}
         run: sops --decrypt project/todo_backend/gke-manifests/secrets.enc.yaml > project/todo_backend/gke-manifests/secrets.yaml
 
+      - name: Deploy db
+        run: |-
+          cd project/todo_backend/db-kustomization
+          kustomize edit set namespace ${GITHUB_REF#refs/heads/}
+          kustomize build . | kubectl apply -f -
+          kubectl -n ${GITHUB_REF#refs/heads/} rollout status statefulset $DB_SERVICE
+          kubectl get services -o wide
+
       - name: Deploy backend
         run: |-
           cd project/todo_backend
           kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kustomize edit set image PROJECT/IMAGE=$BACKEND_IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl -n ${GITHUB_REF#refs/heads/} rollout status statefulset $DB_SERVICE
           kubectl -n ${GITHUB_REF#refs/heads/} rollout status deployment $BACKEND_SERVICE
           kubectl get services -o wide
 
