@@ -6,3 +6,14 @@ resources:
   - gke-manifests/deployment.yaml
   - gke-manifests/service.yaml
   - gke-manifests/routes.yaml
+replacements:
+  - source:
+      kind: HTTPRoute
+      name: todo-app-routes
+      fieldPath: metadata.namespace
+    targets:
+    - select:
+        kind: HTTPRoute
+        name: todo-app-routes
+      fieldPaths:
+        - spec.parentRefs.[name=project-gateway].namespace
