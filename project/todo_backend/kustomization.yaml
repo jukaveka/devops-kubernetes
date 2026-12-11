@@ -7,8 +7,8 @@ resources:
   - gke-manifests/health.yaml
 replacements:
   - source:
-      kind: ConfigMap
-      name: todo-backend-config
+      kind: Service
+      name: todo-backend-svc
       fieldPath: metadata.namespace
     targets:
     - select:
