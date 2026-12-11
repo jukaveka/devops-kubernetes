@@ -95,7 +95,7 @@ jobs:
         run: |-
           cd project/todo_backend/db-kustomization
           kustomize edit set namespace ${GITHUB_REF#refs/heads/}
-          kustomize build . | kubectl apply -f -
+          kustomize build --load-restrictor LoadRestrictionsNone . | kubectl apply -f -
           kubectl -n ${GITHUB_REF#refs/heads/} rollout status statefulset $DB_SERVICE
           kubectl get services -o wide
 
