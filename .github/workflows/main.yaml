@@ -96,7 +96,7 @@ jobs:
           kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kustomize edit set image PROJECT/IMAGE=$BACKEND_IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl -n project rollout status deployment $BACKEND_SERVICE
+          kubectl -n ${GITHUB_REF#refs/heads/} rollout status deployment $BACKEND_SERVICE
           kubectl get services -o wide
 
       - name: Deploy app
@@ -105,5 +105,5 @@ jobs:
           kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kustomize edit set image PROJECT/IMAGE=$APP_IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl -n project rollout status deployment $APP_SERVICE
+          kubectl -n ${GITHUB_REF#refs/heads/}  rollout status deployment $APP_SERVICE
           kubectl get services -o wide
