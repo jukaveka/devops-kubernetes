@@ -77,7 +77,7 @@ jobs:
           kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kubectl create namespace ${GITHUB_REF#refs/heads/} || true
           kubectl config set-context --current --namespace=${GITHUB_REF#refs/heads/}
-          kubectl apply -f project-gateway.yaml
+          kubectl apply -k .
 
       - name: Install SOPS
         uses: mdgreenwald/mozilla-sops-action@v2.1.3
