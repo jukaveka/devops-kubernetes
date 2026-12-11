@@ -72,7 +72,11 @@ jobs:
         uses: imranismail/setup-kustomize@v3
 
       - name: Apply namespace and gateway
-        run: kubectl apply -k ./project/
+        run: |
+          cd project
+          kubectl apply -f project-gateway.yaml
+          kubectl create namespace ${GITHUB_REF#refs/heads/} || true
+          kubectl config set-context --current --namespace=${GITHUB_REF#refs/heads/}
 
       - name: Install SOPS
         uses: mdgreenwald/mozilla-sops-action@v2.1.3
@@ -87,7 +91,8 @@ jobs:
 
       - name: Deploy backend
         run: |-
-          cd ./project/todo_backend
+          cd project/todo_backend
+          kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kustomize edit set image PROJECT/IMAGE=$BACKEND_IMAGE_TAG
           kustomize build . | kubectl apply -f -
           kubectl -n project rollout status deployment $BACKEND_SERVICE
@@ -95,7 +100,8 @@ jobs:
 
       - name: Deploy app
         run: |-
-          cd ./project/todo_app
+          cd project/todo_app
+          kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kustomize edit set image PROJECT/IMAGE=$APP_IMAGE_TAG
           kustomize build . | kubectl apply -f -
           kubectl -n project rollout status deployment $APP_SERVICE
