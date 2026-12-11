@@ -20,6 +20,7 @@ env:
   APP_SERVICE: todo-app-dep
   BACKEND_IMAGE: dwk-todo-backend
   BACKEND_SERVICE: todo-backend-dep
+  DB_SERVICE: todo-backend-db-stset
   BRANCH: ${{ github.ref_name }}
 
 jobs:
@@ -96,6 +97,7 @@ jobs:
           kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kustomize edit set image PROJECT/IMAGE=$BACKEND_IMAGE_TAG
           kustomize build . | kubectl apply -f -
+          kubectl -n ${GITHUB_REF#refs/heads/} rollout status statefulset $DB_SERVICE
           kubectl -n ${GITHUB_REF#refs/heads/} rollout status deployment $BACKEND_SERVICE
           kubectl get services -o wide
 
@@ -105,5 +107,5 @@ jobs:
           kustomize edit set namespace ${GITHUB_REF#refs/heads/}
           kustomize edit set image PROJECT/IMAGE=$APP_IMAGE_TAG
           kustomize build . | kubectl apply -f -
-          kubectl -n ${GITHUB_REF#refs/heads/}  rollout status deployment $APP_SERVICE
+          kubectl -n ${GITHUB_REF#refs/heads/} rollout status deployment $APP_SERVICE
           kubectl get services -o wide
