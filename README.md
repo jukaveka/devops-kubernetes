@@ -44,6 +44,7 @@ kubectl apply -f volumes
 - [3.5.](https://github.com/jukaveka/devops-kubernetes/tree/3.5/project)
 - [3.6.](https://github.com/jukaveka/devops-kubernetes/blob/3.6/.github/workflows/main.yaml)
 - [3.7.](https://github.com/jukaveka/devops-kubernetes/blob/3.7/.github/workflows/main.yaml)
+- [3.8.](https://github.com/jukaveka/devops-kubernetes/blob/3.8/.github/workflows/delete.yaml)
 
 ### Chapter 5
 
