@@ -22,7 +22,7 @@ jobs:
   remove_branch_resources:
     name: Remove deleted branch resources
     runs-on: ubuntu-latest
-    if: github.event.ref_type == "branch"
+    if: github.event.ref_type == 'branch'
 
     steps: 
       - name: Checkout
