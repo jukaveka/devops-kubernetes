@@ -85,7 +85,7 @@ jobs:
           cd project
           kustomize edit set namespace $NAMESPACE
           kubectl create namespace $NAMESPACE || true
-          kubectl config set-context --current --namespace=${GITHUB_REF#refs/heads/}
+          kubectl config set-context --current --namespace=$NAMESPACE
           kubectl apply -k .
 
       - name: Install SOPS
