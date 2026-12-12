@@ -75,7 +75,7 @@ jobs:
         uses: imranismail/setup-kustomize@v3
 
       - name: Set namespace
-        if: ${{ github.ref_name == "main" }}
+        if: ${{ github.ref_name == 'main' }}
         run: echo "NAMESPACE=project" >> $GITHUB_ENV
 
       - name: Apply namespace and gateway
