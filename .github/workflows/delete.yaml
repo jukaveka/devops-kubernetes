@@ -48,6 +48,17 @@ jobs:
           project_id: '${{ env.PROJECT_ID }}'
           location: '${{ env.GKE_ZONE }}'
 
+      - name: Install SOPS
+        uses: mdgreenwald/mozilla-sops-action@v2.1.3
+        with:
+          version: 'v3.13.3'
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate secrets.yaml
+        env:
+          SOPS_AGE_KEY: ${{ secrets.AGE_SECRET_KEY }}
+        run: sops --decrypt project/todo_backend/gke-manifests/secrets.enc.yaml > project/todo_backend/gke-manifests/secrets.yaml
+
       - name: Set up Kustomize
         uses: imranismail/setup-kustomize@v3
 
