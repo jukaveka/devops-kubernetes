@@ -5,6 +5,8 @@ on:
     paths:
       - 'project/**'
       - '.github/workflows/main.yaml'
+    tags-ignore:
+      - '*'
 
 permissions:
   contents: read
