@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: GKE_PROJECT
     env:
-      NAMESPACE: ${{ GITHUB_REF#refs/heads/ }}
+      NAMESPACE: ${{ github.ref_name }}
 
     steps:
       - name: Checkout
@@ -73,6 +73,10 @@ jobs:
 
       - name: Set up Kustomize
         uses: imranismail/setup-kustomize@v3
+
+      - name: Set namespace
+        if: ${{ github.ref_name == "main" }}
+        run: echo "NAMESPACE=project" >> $GITHUB_ENV
 
       - name: Apply namespace and gateway
         run: |
