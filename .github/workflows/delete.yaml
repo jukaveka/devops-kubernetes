@@ -64,7 +64,7 @@ jobs:
 
       - name: Remove backend resources
         run: |
-          cd project/todo-backend
+          cd project/todo_backend
           kustomize edit set namespace $NAMESPACE
           kustomize build . | kubectl delete -f - --ignore-not-found=true
           kubectl wait --for=delete deployment/$BACKEND_SERVICE
