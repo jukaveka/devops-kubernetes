@@ -45,9 +45,10 @@ kubectl apply -f volumes
 - [3.6.](https://github.com/jukaveka/devops-kubernetes/blob/3.6/.github/workflows/main.yaml)
 - [3.7.](https://github.com/jukaveka/devops-kubernetes/blob/3.7/.github/workflows/main.yaml)
 - [3.8.](https://github.com/jukaveka/devops-kubernetes/blob/3.8/.github/workflows/delete.yaml)
-- [3.9.] Not done
-- [3.10.] Not done
+- 3.9. skipped
+- 3.10. skipped
 - [3.11.](https://github.com/jukaveka/devops-kubernetes/tree/3.11/project)
+- [3.12.](https://github.com/jukaveka/devops-kubernetes/blob/3.12/dwk-gke-project-log.png)
 
 ### Chapter 5
 
